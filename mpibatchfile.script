@@ -1,0 +1,10 @@
+#!/bin/bash
+#SBATCH -J MPI_ATTENTION
+#SBATCH --ntasks=4
+#SBATCH --export=all
+#SBATCH --out=Mill-%j.out
+#SBATCH --time=0-00:05:00
+#SBATCH --mail-type=begin,end,fail,requeue
+ 
+module load openmpi/4.1.5/gcc/12.2.0
+mpirun ./a.out
